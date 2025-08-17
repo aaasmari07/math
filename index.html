@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التمارين الرياضية التفاعلية - حل بنفسك!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .score-board {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .score-item {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .score-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .score-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .tabs-container {
+            background: white;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            color: #333;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .exercise-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 5px solid #667eea;
+            position: relative;
+        }
+
+        .exercise-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .exercise-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            padding-left: 60px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .answer-input {
+            padding: 12px;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            font-size: 1.2em;
+            width: 150px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .hint-btn {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .hint-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(253, 203, 110, 0.4);
+        }
+
+        .show-solution-btn {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .show-solution-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(9, 132, 227, 0.4);
+        }
+
+        .result-message {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-message.correct {
+            background: linear-gradient(135deg, #55efc4, #00b894);
+            color: white;
+            border: 2px solid #00b894;
+        }
+
+        .result-message.incorrect {
+            background: linear-gradient(135deg, #fab1a0, #e17055);
+            color: white;
+            border: 2px solid #d63031;
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+            animation: slideIn 0.5s ease;
+            font-size: 1.1em;
+        }
+
+        .math-display {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4em;
+            color: #2c3e50;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+            direction: ltr;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mini-exercise {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .mini-exercise:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .progress-tracker {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .stars {
+            display: inline-block;
+            color: #ffd700;
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .difficulty-easy {
+            background: #55efc4;
+            color: white;
+        }
+
+        .difficulty-medium {
+            background: #fdcb6e;
+            color: white;
+        }
+
+        .difficulty-hard {
+            background: #ff7675;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 منصة التمارين الرياضية التفاعلية</h1>
+            <p>حل جميع المسائل واحصل على نقاط!</p>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-number" id="total-score">0</div>
+                <div class="score-label">النقاط الكلية</div>
+            </div>
+            <div class="score-item">
+                <div class="score-number" id="correct-answers">0</div>
+                <div class="score-label">إجابات صحيحة</div>
+            </div>
+            <div class="score-item">
+                <div class="score-number" id="exercises-completed">0</div>
+                <div class="score-label">تمارين مكتملة</div>
+            </div>
+            <div class="score-item">
+                <div class="stars" id="stars">⭐</div>
+                <div class="score-label">مستواك</div>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showSection('addition')">➕ الجمع والطرح</button>
+            <button class="tab-btn" onclick="showSection('multiplication')">✖️ الضرب</button>
+            <button class="tab-btn" onclick="showSection('division')">➗ القسمة</button>
+            <button class="tab-btn" onclick="showSection('fractions')">🥧 الكسور</button>
+            <button class="tab-btn" onclick="showSection('decimals')">🔢 الأعداد العشرية</button>
+            <button class="tab-btn" onclick="showSection('equations')">🧮 المعادلات</button>
+            <button class="tab-btn" onclick="showSection('word-problems')">📝 المسائل الكلامية</button>
+            <button class="tab-btn" onclick="showSection('challenge')">🏆 التحدي الكبير</button>
+        </div>
+
+        <div class="content-area">
+            <!-- قسم الجمع والطرح -->
+            <div id="addition" class="section active">
+                <h2 class="section-title">➕ تمارين الجمع والطرح</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">1</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">احسب: 321 + 456 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="add1" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('add1', 777, 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-add1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-add1')">الحل</button>
+                    </div>
+                    <div id="hint-add1" class="hint-box">💡 اجمع الآحاد أولاً: 1+6=7، ثم العشرات: 2+5=7، ثم المئات: 3+4=7</div>
+                    <div id="sol-add1" class="solution-box">الحل: 321 + 456 = 777</div>
+                    <div id="result-add1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">2</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">احسب: 1.71 + 5.13 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.01" class="answer-input" id="add2" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('add2', 6.84, 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-add2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-add2')">الحل</button>
+                    </div>
+                    <div id="hint-add2" class="hint-box">💡 حاذِ الفواصل العشرية ثم اجمع كالمعتاد</div>
+                    <div id="sol-add2" class="solution-box">الحل: 1.71 + 5.13 = 6.84</div>
+                    <div id="result-add2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">3</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 19.57 - 7.81 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.01" class="answer-input" id="sub1" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('sub1', 11.76, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-sub1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-sub1')">الحل</button>
+                    </div>
+                    <div id="hint-sub1" class="hint-box">💡 19.57 - 7.81: ابدأ من اليمين 7-1=6، 5-8 نحتاج استلاف...</div>
+                    <div id="sol-sub1" class="solution-box">الحل: 19.57 - 7.81 = 11.76</div>
+                    <div id="result-sub1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">4</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 95.25 - 93.75 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.01" class="answer-input" id="sub2" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('sub2', 1.50, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-sub2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-sub2')">الحل</button>
+                    </div>
+                    <div id="hint-sub2" class="hint-box">💡 95.25 - 93.75: الفرق صغير، احسب بدقة</div>
+                    <div id="sol-sub2" class="solution-box">الحل: 95.25 - 93.75 = 1.50</div>
+                    <div id="result-sub2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">5</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 2768.5 - 1888.1 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.1" class="answer-input" id="sub3" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('sub3', 880.4, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-sub3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-sub3')">الحل</button>
+                    </div>
+                    <div id="hint-sub3" class="hint-box">💡 احذر من الاستلاف عبر الخانات</div>
+                    <div id="sol-sub3" class="solution-box">الحل: 2768.5 - 1888.1 = 880.4</div>
+                    <div id="result-sub3" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم الضرب -->
+            <div id="multiplication" class="section">
+                <h2 class="section-title">✖️ تمارين الضرب</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">6</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">احسب: 16 × 12 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="mult1" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('mult1', 192, 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-mult1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-mult1')">الحل</button>
+                    </div>
+                    <div id="hint-mult1" class="hint-box">💡 16 × 12 = 16 × 10 + 16 × 2 = 160 + 32</div>
+                    <div id="sol-mult1" class="solution-box">الحل: 16 × 12 = 192</div>
+                    <div id="result-mult1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">7</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 3.65 × 2.25 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.0001" class="answer-input" id="mult2" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('mult2', 8.2125, 20)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-mult2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-mult2')">الحل</button>
+                    </div>
+                    <div id="hint-mult2" class="hint-box">💡 اضرب 365 × 225 = 82125، ثم ضع 4 خانات عشرية</div>
+                    <div id="sol-mult2" class="solution-box">الحل: 3.65 × 2.25 = 8.2125</div>
+                    <div id="result-mult2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">8</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">احسب: 999 × 0.999 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.001" class="answer-input" id="mult3" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('mult3', 998.001, 25)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-mult3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-mult3')">الحل</button>
+                    </div>
+                    <div id="hint-mult3" class="hint-box">💡 999 × 0.999 = 999 × (1 - 0.001) = 999 - 0.999</div>
+                    <div id="sol-mult3" class="solution-box">الحل: 999 × 0.999 = 998.001</div>
+                    <div id="result-mult3" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">9</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">احسب: 54321 × 0.4321 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.0001" class="answer-input" id="mult4" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('mult4', 23461.9041, 30)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-mult4')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-mult4')">الحل</button>
+                    </div>
+                    <div id="hint-mult4" class="hint-box">💡 اضرب 54321 × 4321 ثم ضع 4 خانات عشرية</div>
+                    <div id="sol-mult4" class="solution-box">الحل: 54321 × 0.4321 = 23461.9041</div>
+                    <div id="result-mult4" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">10</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 0.8 × 0.8 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.01" class="answer-input" id="mult5" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('mult5', 0.64, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-mult5')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-mult5')">الحل</button>
+                    </div>
+                    <div id="hint-mult5" class="hint-box">💡 8 × 8 = 64، ضع خانتين عشريتين</div>
+                    <div id="sol-mult5" class="solution-box">الحل: 0.8 × 0.8 = 0.64</div>
+                    <div id="result-mult5" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم القسمة -->
+            <div id="division" class="section">
+                <h2 class="section-title">➗ تمارين القسمة</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">11</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">احسب: 84 ÷ 7 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="div1" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('div1', 12, 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-div1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-div1')">الحل</button>
+                    </div>
+                    <div id="hint-div1" class="hint-box">💡 7 × ؟ = 84</div>
+                    <div id="sol-div1" class="solution-box">الحل: 84 ÷ 7 = 12</div>
+                    <div id="result-div1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">12</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 8.4 ÷ 0.7 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="div2" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('div2', 12, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-div2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-div2')">الحل</button>
+                    </div>
+                    <div id="hint-div2" class="hint-box">💡 اضرب البسط والمقام في 10: 84 ÷ 7</div>
+                    <div id="sol-div2" class="solution-box">الحل: 8.4 ÷ 0.7 = 12</div>
+                    <div id="result-div2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">13</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">احسب: 4.95 ÷ 0.15 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="div3" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('div3', 33, 20)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-div3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-div3')">الحل</button>
+                    </div>
+                    <div id="hint-div3" class="hint-box">💡 اضرب في 100: 495 ÷ 15</div>
+                    <div id="sol-div3" class="solution-box">الحل: 4.95 ÷ 0.15 = 33</div>
+                    <div id="result-div3" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">14</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">احسب: 72 ÷ 0.08 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="div4" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('div4', 900, 25)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-div4')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-div4')">الحل</button>
+                    </div>
+                    <div id="hint-div4" class="hint-box">💡 اضرب في 100: 7200 ÷ 8</div>
+                    <div id="sol-div4" class="solution-box">الحل: 72 ÷ 0.08 = 900</div>
+                    <div id="result-div4" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم الكسور -->
+            <div id="fractions" class="section">
+                <h2 class="section-title">🥧 تمارين الكسور</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">15</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">احسب: 1/2 + 1/4 = ؟ (اكتب البسط/المقام)</div>
+                    <div class="input-group">
+                        <input type="text" class="answer-input" id="frac1" placeholder="مثال: 3/4">
+                        <button class="check-btn" onclick="checkFraction('frac1', '3/4', 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-frac1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-frac1')">الحل</button>
+                    </div>
+                    <div id="hint-frac1" class="hint-box">💡 المقام المشترك 4: 2/4 + 1/4</div>
+                    <div id="sol-frac1" class="solution-box">الحل: 1/2 + 1/4 = 2/4 + 1/4 = 3/4</div>
+                    <div id="result-frac1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">16</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 7/8 - 1/4 = ؟ (اكتب البسط/المقام)</div>
+                    <div class="input-group">
+                        <input type="text" class="answer-input" id="frac2" placeholder="مثال: 5/8">
+                        <button class="check-btn" onclick="checkFraction('frac2', '5/8', 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-frac2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-frac2')">الحل</button>
+                    </div>
+                    <div id="hint-frac2" class="hint-box">💡 المقام المشترك 8: 7/8 - 2/8</div>
+                    <div id="sol-frac2" class="solution-box">الحل: 7/8 - 1/4 = 7/8 - 2/8 = 5/8</div>
+                    <div id="result-frac2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">17</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 2/3 + 1/6 = ؟ (اكتب البسط/المقام)</div>
+                    <div class="input-group">
+                        <input type="text" class="answer-input" id="frac3" placeholder="مثال: 5/6">
+                        <button class="check-btn" onclick="checkFraction('frac3', '5/6', 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-frac3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-frac3')">الحل</button>
+                    </div>
+                    <div id="hint-frac3" class="hint-box">💡 المقام المشترك 6: 4/6 + 1/6</div>
+                    <div id="sol-frac3" class="solution-box">الحل: 2/3 + 1/6 = 4/6 + 1/6 = 5/6</div>
+                    <div id="result-frac3" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">18</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">قارن: 4/7 ؟ 3/5 (اكتب > أو < أو =)</div>
+                    <div class="input-group">
+                        <input type="text" class="answer-input" id="frac4" placeholder="> أو < أو =">
+                        <button class="check-btn" onclick="checkComparison('frac4', '<', 20)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-frac4')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-frac4')">الحل</button>
+                    </div>
+                    <div id="hint-frac4" class="hint-box">💡 المقام المشترك 35: 20/35 و 21/35</div>
+                    <div id="sol-frac4" class="solution-box">الحل: 4/7 = 20/35 و 3/5 = 21/35، لذا 4/7 < 3/5</div>
+                    <div id="result-frac4" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم الأعداد العشرية -->
+            <div id="decimals" class="section">
+                <h2 class="section-title">🔢 تمارين الأعداد العشرية</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">19</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">حول إلى عدد عشري: 1/2 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.1" class="answer-input" id="dec1" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('dec1', 0.5, 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-dec1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-dec1')">الحل</button>
+                    </div>
+                    <div id="hint-dec1" class="hint-box">💡 1 ÷ 2 = ؟</div>
+                    <div id="sol-dec1" class="solution-box">الحل: 1/2 = 0.5</div>
+                    <div id="result-dec1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">20</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 0.0012 × 0.3 × 0.2 × 0.2 × 0.1 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.0000001" class="answer-input" id="dec2" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('dec2', 0.0000144, 25)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-dec2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-dec2')">الحل</button>
+                    </div>
+                    <div id="hint-dec2" class="hint-box">💡 12 × 3 × 2 × 2 × 1 = 144، عد الخانات العشرية</div>
+                    <div id="sol-dec2" class="solution-box">الحل: 0.0012 × 0.3 × 0.2 × 0.2 × 0.1 = 0.0000144</div>
+                    <div id="result-dec2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">21</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">احسب: 35 × 1000 × 0.35 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="dec3" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('dec3', 12250, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-dec3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-dec3')">الحل</button>
+                    </div>
+                    <div id="hint-dec3" class="hint-box">💡 35 × 1000 = 35000، ثم × 0.35</div>
+                    <div id="sol-dec3" class="solution-box">الحل: 35 × 1000 × 0.35 = 12250</div>
+                    <div id="result-dec3" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم المعادلات -->
+            <div id="equations" class="section">
+                <h2 class="section-title">🧮 تمارين المعادلات</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">22</div>
+                    <span class="difficulty-badge difficulty-easy">سهل</span>
+                    <div class="exercise-text">أوجد قيمة س: س + 15 = 30</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="eq1" placeholder="س = ؟">
+                        <button class="check-btn" onclick="checkAnswer('eq1', 15, 10)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-eq1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-eq1')">الحل</button>
+                    </div>
+                    <div id="hint-eq1" class="hint-box">💡 اطرح 15 من الطرفين</div>
+                    <div id="sol-eq1" class="solution-box">الحل: س = 30 - 15 = 15</div>
+                    <div id="result-eq1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">23</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">أوجد قيمة ص: 3 × ص = 21</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="eq2" placeholder="ص = ؟">
+                        <button class="check-btn" onclick="checkAnswer('eq2', 7, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-eq2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-eq2')">الحل</button>
+                    </div>
+                    <div id="hint-eq2" class="hint-box">💡 اقسم الطرفين على 3</div>
+                    <div id="sol-eq2" class="solution-box">الحل: ص = 21 ÷ 3 = 7</div>
+                    <div id="result-eq2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">24</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">أوجد قيمة ع: 2ع + 3 = 15</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="eq3" placeholder="ع = ؟">
+                        <button class="check-btn" onclick="checkAnswer('eq3', 6, 20)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-eq3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-eq3')">الحل</button>
+                    </div>
+                    <div id="hint-eq3" class="hint-box">💡 اطرح 3 أولاً، ثم اقسم على 2</div>
+                    <div id="sol-eq3" class="solution-box">الحل: 2ع = 12، ع = 6</div>
+                    <div id="result-eq3" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">25</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">أوجد قيمة ن: ن/4 + 5 = 8</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="eq4" placeholder="ن = ؟">
+                        <button class="check-btn" onclick="checkAnswer('eq4', 12, 20)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-eq4')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-eq4')">الحل</button>
+                    </div>
+                    <div id="hint-eq4" class="hint-box">💡 اطرح 5، ثم اضرب في 4</div>
+                    <div id="sol-eq4" class="solution-box">الحل: ن/4 = 3، ن = 12</div>
+                    <div id="result-eq4" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم المسائل الكلامية -->
+            <div id="word-problems" class="section">
+                <h2 class="section-title">📝 المسائل الكلامية</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">26</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">سعر الدفتر 0.75 ريال والقلم 0.25 ريال. اشترى أحمد 4 دفاتر و 5 أقلام. كم دفع؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.01" class="answer-input" id="word1" placeholder="المبلغ بالريال">
+                        <button class="check-btn" onclick="checkAnswer('word1', 4.25, 20)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-word1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-word1')">الحل</button>
+                    </div>
+                    <div id="hint-word1" class="hint-box">💡 (4 × 0.75) + (5 × 0.25)</div>
+                    <div id="sol-word1" class="solution-box">الحل: 4×0.75 + 5×0.25 = 3 + 1.25 = 4.25 ريال</div>
+                    <div id="result-word1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">27</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">يحتاج الكيلو 12 برتقالة. إذا باع البائع 102 برتقالة بسعر 1.25 جنيه للكيلو، كم حصل؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.001" class="answer-input" id="word2" placeholder="المبلغ بالجنيه">
+                        <button class="check-btn" onclick="checkAnswer('word2', 10.625, 25)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-word2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-word2')">الحل</button>
+                    </div>
+                    <div id="hint-word2" class="hint-box">💡 102÷12 = عدد الكيلوات، ثم اضرب في السعر</div>
+                    <div id="sol-word2" class="solution-box">الحل: 102÷12 = 8.5 كيلو، 8.5×1.25 = 10.625 جنيه</div>
+                    <div id="result-word2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">28</div>
+                    <span class="difficulty-badge difficulty-medium">متوسط</span>
+                    <div class="exercise-text">اشترى شخص 3 سلع بـ: 4 ريال، 6 ريال، 8.5 ريال. إذا دفع 20 ريال، كم الباقي؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.1" class="answer-input" id="word3" placeholder="الباقي بالريال">
+                        <button class="check-btn" onclick="checkAnswer('word3', 1.5, 15)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-word3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-word3')">الحل</button>
+                    </div>
+                    <div id="hint-word3" class="hint-box">💡 احسب المجموع ثم اطرحه من 20</div>
+                    <div id="sol-word3" class="solution-box">الحل: 4+6+8.5 = 18.5، الباقي = 20-18.5 = 1.5 ريال</div>
+                    <div id="result-word3" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">29</div>
+                    <span class="difficulty-badge difficulty-hard">صعب</span>
+                    <div class="exercise-text">عدد طلاب الصف 32. إذا كان عدد البنات 18، ونسبة الغياب 12.5%، كم طالب حاضر؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="word4" placeholder="عدد الحاضرين">
+                        <button class="check-btn" onclick="checkAnswer('word4', 28, 25)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-word4')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-word4')">الحل</button>
+                    </div>
+                    <div id="hint-word4" class="hint-box">💡 الغائبون = 32 × 0.125</div>
+                    <div id="sol-word4" class="solution-box">الحل: الغائبون = 32×0.125 = 4، الحاضرون = 32-4 = 28</div>
+                    <div id="result-word4" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- قسم التحدي الكبير -->
+            <div id="challenge" class="section">
+                <h2 class="section-title">🏆 التحدي الكبير - مسائل متقدمة</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-number">⭐</div>
+                    <span class="difficulty-badge difficulty-hard">تحدي</span>
+                    <div class="exercise-text">احسب: 2525250 ÷ 25 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="chal1" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('chal1', 101010, 50)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-chal1')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-chal1')">الحل</button>
+                    </div>
+                    <div id="hint-chal1" class="hint-box">💡 ابحث عن النمط: 25 25 25 0</div>
+                    <div id="sol-chal1" class="solution-box">الحل: 2525250 ÷ 25 = 101010</div>
+                    <div id="result-chal1" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">⭐</div>
+                    <span class="difficulty-badge difficulty-hard">تحدي</span>
+                    <div class="exercise-text">احسب: (1/3 + 1/4) × (1/2 - 1/6) = ؟ (اكتب كعدد عشري)</div>
+                    <div class="input-group">
+                        <input type="number" step="0.0001" class="answer-input" id="chal2" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('chal2', 0.1944, 50)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-chal2')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-chal2')">الحل</button>
+                    </div>
+                    <div id="hint-chal2" class="hint-box">💡 (4/12 + 3/12) × (3/6 - 1/6) = 7/12 × 2/6</div>
+                    <div id="sol-chal2" class="solution-box">الحل: 7/12 × 1/3 = 7/36 ≈ 0.1944</div>
+                    <div id="result-chal2" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">⭐</div>
+                    <span class="difficulty-badge difficulty-hard">تحدي</span>
+                    <div class="exercise-text">إذا كان 0.999... = 1، فما قيمة 0.333... × 3 = ؟</div>
+                    <div class="input-group">
+                        <input type="number" class="answer-input" id="chal3" placeholder="إجابتك">
+                        <button class="check-btn" onclick="checkAnswer('chal3', 1, 30)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-chal3')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-chal3')">الحل</button>
+                    </div>
+                    <div id="hint-chal3" class="hint-box">💡 0.333... = 1/3</div>
+                    <div id="sol-chal3" class="solution-box">الحل: 0.333... = 1/3، و 1/3 × 3 = 1</div>
+                    <div id="result-chal3" class="result-message"></div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-number">⭐</div>
+                    <span class="difficulty-badge difficulty-hard">تحدي نهائي</span>
+                    <div class="exercise-text">في امتحان من 100 درجة، حصل أحمد على 22.4 من 32 في الجزء الأول. ما النسبة المئوية؟</div>
+                    <div class="input-group">
+                        <input type="number" step="0.1" class="answer-input" id="chal4" placeholder="النسبة %">
+                        <button class="check-btn" onclick="checkAnswer('chal4', 70, 50)">تحقق</button>
+                        <button class="hint-btn" onclick="showHint('hint-chal4')">💡 تلميح</button>
+                        <button class="show-solution-btn" onclick="showSolution('sol-chal4')">الحل</button>
+                    </div>
+                    <div id="hint-chal4" class="hint-box">💡 (22.4 ÷ 32) × 100</div>
+                    <div id="sol-chal4" class="solution-box">الحل: (22.4÷32)×100 = 0.7×100 = 70%</div>
+                    <div id="result-chal4" class="result-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-tracker">
+            <h2 style="color: #764ba2;">📊 تقدمك في الحل</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-bar">0%</div>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <div id="achievement-badges"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        let correctAnswers = 0;
+        let exercisesCompleted = 0;
+        let completedExercises = new Set();
+
+        function updateScoreboard() {
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('correct-answers').textContent = correctAnswers;
+            document.getElementById('exercises-completed').textContent = exercisesCompleted;
+            
+            // تحديث النجوم
+            let stars = '⭐';
+            if (totalScore >= 100) stars = '⭐⭐';
+            if (totalScore >= 300) stars = '⭐⭐⭐';
+            if (totalScore >= 500) stars = '⭐⭐⭐⭐';
+            if (totalScore >= 800) stars = '⭐⭐⭐⭐⭐';
+            document.getElementById('stars').textContent = stars;
+            
+            // تحديث شريط التقدم
+            const totalExercises = 33; // إجمالي عدد التمارين
+            const progress = (exercisesCompleted / totalExercises) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = Math.round(progress) + '%';
+            
+            // إضافة الإنجازات
+            checkAchievements();
+        }
+
+        function checkAnswer(inputId, correctAnswer, points) {
+            const userAnswer = parseFloat(document.getElementById(inputId).value);
+            const resultDiv = document.getElementById('result-' + inputId);
+            
+            if (Math.abs(userAnswer - correctAnswer) < 0.0001) {
+                resultDiv.textContent = '🎉 ممتاز! إجابة صحيحة! +' + points + ' نقطة';
+                resultDiv.className = 'result-message correct';
+                
+                if (!completedExercises.has(inputId)) {
+                    totalScore += points;
+                    correctAnswers++;
+                    exercisesCompleted++;
+                    completedExercises.add(inputId);
+                }
+            } else {
+                resultDiv.textContent = '❌ حاول مرة أخرى!';
+                resultDiv.className = 'result-message incorrect';
+            }
+            
+            resultDiv.style.display = 'block';
+            updateScoreboard();
+        }
+
+        function checkFraction(inputId, correctAnswer, points) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultDiv = document.getElementById('result-' + inputId);
+            
+            if (userAnswer === correctAnswer) {
+                resultDiv.textContent = '🎉 ممتاز! إجابة صحيحة! +' + points + ' نقطة';
+                resultDiv.className = 'result-message correct';
+                
+                if (!completedExercises.has(inputId)) {
+                    totalScore += points;
+                    correctAnswers++;
+                    exercisesCompleted++;
+                    completedExercises.add(inputId);
+                }
+            } else {
+                resultDiv.textContent = '❌ حاول مرة أخرى!';
+                resultDiv.className = 'result-message incorrect';
+            }
+            
+            resultDiv.style.display = 'block';
+            updateScoreboard();
+        }
+
+        function checkComparison(inputId, correctAnswer, points) {
+            const userAnswer = document.getElementById(inputId).value.trim();
+            const resultDiv = document.getElementById('result-' + inputId);
+            
+            if (userAnswer === correctAnswer) {
+                resultDiv.textContent = '🎉 ممتاز! إجابة صحيحة! +' + points + ' نقطة';
+                resultDiv.className = 'result-message correct';
+                
+                if (!completedExercises.has(inputId)) {
+                    totalScore += points;
+                    correctAnswers++;
+                    exercisesCompleted++;
+                    completedExercises.add(inputId);
+                }
+            } else {
+                resultDiv.textContent = '❌ حاول مرة أخرى!';
+                resultDiv.className = 'result-message incorrect';
+            }
+            
+            resultDiv.style.display = 'block';
+            updateScoreboard();
+        }
+
+        function showHint(hintId) {
+            const hintBox = document.getElementById(hintId);
+            hintBox.style.display = hintBox.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function showSolution(solId) {
+            const solBox = document.getElementById(solId);
+            solBox.style.display = solBox.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.querySelector('.content-area').scrollTop = 0;
+        }
+
+        function checkAchievements() {
+            const badges = document.getElementById('achievement-badges');
+            badges.innerHTML = '';
+            
+            if (totalScore >= 50) {
+                badges.innerHTML += '<span class="achievement">🏅 مبتدئ</span>';
+            }
+            if (totalScore >= 200) {
+                badges.innerHTML += '<span class="achievement">🥉 برونزي</span>';
+            }
+            if (totalScore >= 400) {
+                badges.innerHTML += '<span class="achievement">🥈 فضي</span>';
+            }
+            if (totalScore >= 700) {
+                badges.innerHTML += '<span class="achievement">🥇 ذهبي</span>';
+            }
+            if (totalScore >= 1000) {
+                badges.innerHTML += '<span class="achievement">💎 ألماسي</span>';
+            }
+            if (exercisesCompleted >= 10) {
+                badges.innerHTML += '<span class="achievement">🔥 محترف</span>';
+            }
+            if (exercisesCompleted >= 20) {
+                badges.innerHTML += '<span class="achievement">🚀 خبير</span>';
+            }
+            if (exercisesCompleted >= 30) {
+                badges.innerHTML += '<span class="achievement">👑 أسطورة</span>';
+            }
+        }
+
+        // تأثيرات عند التحميل
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.exercise-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
